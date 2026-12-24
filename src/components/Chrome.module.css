@@ -1,0 +1,14 @@
+.header { background: var(--sky); position: relative; z-index: 3; }
+.row { display: flex; align-items: center; gap: 28px; min-height: 56px; }
+.name { font-family: var(--display); font-size: 27px; text-decoration: none; margin-right: auto; min-height: 44px; display: inline-flex; align-items: center; }
+.phone { display: none; text-decoration: none; font-weight: 500; min-height: 44px; align-items: center; }
+.phone:hover { text-decoration: underline; text-underline-offset: 5px; }
+.footer { background: var(--night); color: var(--plaster); padding-block: 48px calc(40px + var(--bar)); }
+.footRow { display: grid; gap: 10px; justify-items: start; }
+.footName { font-family: var(--display); font-size: 34px; line-height: 1; }
+.draft { color: var(--mint); font-size: 15px; }
+@media (min-width: 900px) {
+  .row { min-height: 76px; }
+  .phone { display: inline-flex; }
+  .footRow { grid-template-columns: 1fr auto; column-gap: 48px; align-items: center; }
+}

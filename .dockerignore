@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+references
+.env*
+!.env.example
+*.tsbuildinfo
+PRIVATE-NOTES.md

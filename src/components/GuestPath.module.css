@@ -1,0 +1,36 @@
+/* The top edge bends like the roofline. */
+.section { background: var(--emerald); color: #fff; padding-block: calc(var(--gap) * 0.95) var(--gap); border-radius: 50% 50% 0 0 / var(--curve) var(--curve) 0 0; overflow: clip; }
+.defs { position: absolute; }
+.note { color: var(--mint); font-size: 15px; margin-top: 10px; }
+.way { position: relative; margin-top: 36px; }
+.line { position: absolute; inset: 0; width: 100%; height: 100%; }
+.line path { fill: none; stroke: var(--mint); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.wide { display: none; }
+.steps { position: relative; margin: 0; padding: 0; list-style: none; display: grid; grid-auto-rows: 1fr; }
+.step { width: 68%; padding-bottom: 28px; display: grid; align-content: center; gap: 14px; }
+.step:nth-child(even) { margin-left: auto; }
+.step p { background: var(--emerald); justify-self: start; padding: 4px 0; max-width: 19em; }
+.open { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 8px; }
+.cut { display: block; aspect-ratio: 1; overflow: hidden; }
+.cut img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.open:hover img { transform: scale(1.04); }
+
+.dialog { width: min(100vw, 900px); max-width: 100vw; max-height: 100dvh; padding: 0; border: 0; background: var(--night); color: #fff; }
+.dialog::backdrop { background: rgb(7 28 26 / 0.92); }
+.sheet { display: grid; gap: 14px; padding-bottom: 16px; }
+.sheet > p, .buttons { padding-inline: 18px; }
+.large { width: 100%; height: auto; max-height: calc(100dvh - 190px); object-fit: contain; }
+.buttons { display: flex; gap: 10px; }
+.buttons button { min-width: 52px; min-height: 48px; display: grid; place-items: center; background: none; border: 1.5px solid var(--mint); border-radius: 4px; color: #fff; padding: 0 16px; }
+.buttons button:hover { background: var(--emerald); }
+.close { margin-left: auto; }
+
+@media (min-width: 600px) and (max-width: 899px) { .step { width: 52%; } }
+@media (min-width: 900px) {
+  .way { margin-top: 48px; }
+  .steps { grid-template-columns: repeat(4, 1fr); column-gap: 32px; }
+  .step, .step:nth-child(even) { width: auto; margin: 0; padding: 0 0 72px; align-content: start; }
+  .step:nth-child(even) { padding: 72px 0 0; }
+  .tall { display: none; }
+  .wide { display: block; overflow: visible; }
+}

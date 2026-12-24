@@ -1,0 +1,42 @@
+.section { position: relative; background: var(--night); color: #fff; padding-block: calc(var(--gap) * 0.95) var(--gap); border-radius: 50% 50% 0 0 / var(--curve) var(--curve) 0 0; margin-top: calc(var(--curve) * -1); overflow: clip; }
+.dome { position: absolute; width: 640px; left: 50%; top: -300px; margin-left: -320px; opacity: 0.13; }
+.dome img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; clip-path: circle(49%); }
+.grid { position: relative; display: grid; gap: 28px; }
+.head { display: grid; gap: 14px; align-content: start; }
+.demo { border-left: 3px solid var(--mint); padding-left: 14px; color: var(--mint); }
+.panel { background: var(--plaster); color: var(--ink); padding: 24px 18px; margin-inline: calc(var(--pad) * -1 + 8px); border-radius: 6px; }
+.panel :focus-visible { outline-color: var(--ink); }
+.panel form { display: grid; gap: 20px; }
+.two { display: grid; gap: 20px; }
+.field { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.field label, .field legend { font-weight: 500; padding: 0; }
+.field legend { margin-bottom: 6px; }
+.field > input, .field textarea { width: 100%; min-width: 0; min-height: 54px; padding: 12px 14px; background: #fff; border: 1.5px solid #6f7f79; border-radius: 4px; font-size: 18px; appearance: none; }
+.field > input[type="date"] { display: block; text-align: left; }
+.field > input::placeholder { color: #66746f; }
+.field textarea { resize: vertical; }
+.field [aria-invalid="true"] { border: 3px solid var(--ink); padding: 10.5px 12.5px; }
+.kinds { display: grid; gap: 8px; }
+.kinds label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; background: #fff; border: 1.5px solid #6f7f79; border-radius: 4px; font-weight: 400; cursor: pointer; }
+.kinds input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--emerald); }
+.kinds label:has(:checked) { border-color: var(--emerald); box-shadow: inset 0 0 0 1.5px var(--emerald); font-weight: 600; }
+.kinds label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.kinds input:focus-visible { outline: none; }
+.error { display: flex; gap: 8px; align-items: flex-start; font-weight: 500; font-size: 16px; }
+.error svg, .message svg { flex: none; margin-top: 2px; }
+.hint { font-weight: 500; }
+.message { display: flex; gap: 12px; padding: 16px; background: #fff; border: 3px solid var(--ink); border-radius: 4px; }
+.fix { font-weight: 600; }
+.tel { font-weight: 700; white-space: nowrap; }
+.send { width: 100%; font-size: 19px; min-height: 60px; }
+.privacy { font-size: 15px; color: var(--quiet); }
+.trap { position: absolute; left: -5000px; height: 1px; overflow: hidden; }
+.done { display: grid; gap: 24px; justify-items: start; padding-block: 24px; outline: none; }
+.big { font: 400 32px/1.2 var(--display); }
+.callLink { display: inline-flex; flex-wrap: wrap; gap: 0 6px; align-items: center; min-height: 44px; text-underline-offset: 5px; }
+@media (min-width: 600px) { .kinds, .two { grid-template-columns: 1fr 1fr; } .panel { padding: 36px; margin-inline: 0; } }
+@media (min-width: 900px) {
+  .grid { grid-template-columns: 4fr 6fr; column-gap: clamp(48px, 7vw, 104px); grid-template-rows: auto 1fr; }
+  .panel { grid-area: 1 / 2 / 3 / 3; }
+  .dome { width: 900px; left: -260px; top: auto; bottom: -420px; margin: 0; opacity: 0.16; }
+}
